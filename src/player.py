@@ -1,10 +1,24 @@
 import numpy as np
+import random
 from src.board import check_winner
 
-def ai_move(board, player):
-    """Choisit le meilleur coup pour l'IA avec Minimax"""
+def ai_move(board, player, difficulty="hard"):
+    """
+    difficulty:
+        - "easy"  -> joue aléatoirement parfois
+        - "hard"  -> Minimax optimal
+    """
+
     opponent = 1 if player == 2 else 2
 
+    # ----------- MODE FACILE -----------
+    if difficulty == "easy":
+        # 50% de chance de jouer totalement aléatoire
+        if random.random() < 0.5:
+            empty_cells = [(r, c) for r in range(3) for c in range(3) if board[r, c] == 0]
+            return random.choice(empty_cells)
+
+    # ----------- MODE MINIMAX (HARD) -----------
     def minimax(b, depth, is_max):
         winner = check_winner(b)
         if winner == player:
@@ -37,6 +51,7 @@ def ai_move(board, player):
 
     best_score = -np.inf
     move = (0, 0)
+
     for r in range(3):
         for c in range(3):
             if board[r, c] == 0:
@@ -46,5 +61,6 @@ def ai_move(board, player):
                 if score > best_score:
                     best_score = score
                     move = (r, c)
+
     return move
 
