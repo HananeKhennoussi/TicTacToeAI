@@ -2,7 +2,7 @@ import numpy as np
 
 def create_board():
     """Créer un plateau 3x3 vide"""
-    return np.zeros((3,3), dtype=int)
+    return np.zeros((3, 3), dtype=int)
 
 def is_valid_move(board, row, col):
     """Vérifier si le coup est possible"""

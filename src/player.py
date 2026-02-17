@@ -1,19 +1,6 @@
 import numpy as np
 from src.board import check_winner
 
-def human_move(board):
-    """Demande le coup au joueur humain"""
-    while True:
-        try:
-            row = int(input("Choisis la ligne (0-2): "))
-            col = int(input("Choisis la colonne (0-2): "))
-            if 0 <= row <= 2 and 0 <= col <= 2:
-                return row, col
-            else:
-                print("Indices hors limite !")
-        except ValueError:
-            print("Entrée invalide !")
-
 def ai_move(board, player):
     """Choisit le meilleur coup pour l'IA avec Minimax"""
     opponent = 1 if player == 2 else 2

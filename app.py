@@ -1,5 +1,5 @@
-from src.game import play_game
+from src.game import TicTacToe
 
 if __name__ == "__main__":
-    play_game()
+    TicTacToe()
 
